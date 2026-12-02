@@ -24,6 +24,12 @@
   color: white;
 }
 
+.mainCook {
+  background-image: url("./asset/cook.png");  
+  animation: App-logo-spin 20s linear infinite;
+  background-repeat: no-repeat;
+}
+
 .App-link {
   color: #61dafb;
 }
