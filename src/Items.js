@@ -1,26 +1,43 @@
+import {animationDrawAutoClicke} from "./animItems.js"
+
 class WorkItem {
 
-    constructor(item) {     
+    constructor(item, targetObj) {     
       this.id = item.id;
       this.name = item.name;
       this.price = item.price;
       this.power = item.power;
       this.level = item.level;
       this.isBuy = item.isBuy;
+      this.numbers = item.numbers;
+
+      this.targetObj = targetObj;
     }
 
   improvements() {}
 
   onBug() {}
+
+  getSaveData() {
+      return {
+          id: this.id,
+          level: this.level,
+          timer: this.timer,
+          power: this.power,
+          addClicke: this.addClicke,
+          isBuy: true
+      };
+  }
 }
 
 class AutoClicker extends WorkItem {
   constructor(item, targetObj) {
     super(item, targetObj);
-    this.targetObj = targetObj;
     this.interval = null;
-    this.timer = 5000;
+    this.timer = 2000;
     this.addClicke = 1;
+
+    this.animation = new animationDrawAutoClicke(item.numbers);
   }
 
   improvements() {
@@ -40,7 +57,7 @@ class AutoClicker extends WorkItem {
 }
 
 class Assistant extends AutoClicker {
-    constructor(item, targetObj) {
+    constructor(item, targetObj ) {
     super(item, targetObj);
     this.timer = 9000;
     this.addClicke = 3;

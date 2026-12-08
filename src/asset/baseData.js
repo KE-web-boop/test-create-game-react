@@ -5,6 +5,19 @@ const size = {
   height: 56 * 5
 }
 
+const numbers = [
+  "./sprite/numbers/0.png",
+  "./sprite/numbers/1.png",
+  "./sprite/numbers/2.png",
+  "./sprite/numbers/3.png",
+  "./sprite/numbers/4.png",
+  "./sprite/numbers/5.png",
+  "./sprite/numbers/6.png",
+  "./sprite/numbers/7.png",
+  "./sprite/numbers/8.png",
+  "./sprite/numbers/9.png",
+];
+
 const initialItems = [
   {
     id: 1,
@@ -13,6 +26,7 @@ const initialItems = [
     power: 1,
     level: 0,
     isBuy: false,
+    numbers,
     createInstance: (item, targetObj) =>  new AutoClicker(item, targetObj)
   },
   {
@@ -22,8 +36,9 @@ const initialItems = [
     power: 3,
     level: 0,
     isBuy: false,
+    numbers,
     createInstance: (item, targetObj) =>  new Assistant(item, targetObj)
   }
 ];
 
-export {initialItems, size}
+export {initialItems, size, numbers}

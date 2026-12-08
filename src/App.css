@@ -25,9 +25,14 @@
 }
 
 .mainCook {
-  background-image: url("./asset/cook.png");  
+  background-image: url("./asset/sprite/cook.png");  
   animation: App-logo-spin 20s linear infinite;
   background-repeat: no-repeat;
+}
+
+.action__animation {
+  display: inline-block;
+  animation: App-logo-spin 20s linear infinite reverse;
 }
 
 .App-link {
@@ -40,5 +45,14 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes size-change {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0);
   }
 }
