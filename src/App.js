@@ -42,20 +42,20 @@ function useActionItems() {
 function Shop({ targetObj, data, items, actionItems }) {
 
   return (
-    <aside
-      style={{
+    <aside style={{
         display: "flex",
         flexWrap:"wrap",
         position: "absolute",
         alignItems:"center",
         justifyContent:"space-between",
         width: "25%",
-        border: "1px solid black",
+        border: "3px solid #fada81ff",
         borderRadius: "10px",
         gap:"20px",
         left: "5%",
         top: "10%",
-        padding:"10px"
+        padding:"10px",
+        backgroundColor: "#dcb787ff",
       }}
     >
       {items.map((itemInstance) => 
@@ -111,10 +111,11 @@ function Item({ item, targetObj, data, actionItems }) {
   return (
     <div style={
       {
-        border: "1px solid black",
+        border: "1px solid #F5F5DC",
         width:"150px",
         textAlign: "center",
-        borderRadius:"10px"
+        borderRadius:"10px",
+        backgroundColor: "#F5F5DC",
       }
     }>
       <h2>{item.name}</h2>
@@ -191,6 +192,40 @@ function AnimationsItem({ actionItems }) {
     );
 }
 
+function MiniCook({ items }) {
+    const [renderItems, setRenderItems] = useState([]);
+
+    useEffect(() => {
+       const newItems = items
+            .filter(item => typeof item.render === "function")
+            .map(item => {
+                return item;
+            });
+
+            setRenderItems(newItems);
+    }, [items]);
+
+    return (
+        <div>
+            {renderItems.map(item => (
+                <div key={item.id}>
+                    {item.render(
+                        {
+                            width: size.width / 2,
+                            height: size.height / 2
+                        },
+                        "./sprite/cooks/mini-cook.png"
+                    )}
+                </div>
+            ))}
+        </div>
+    );
+}
+
+
+
+ 
+
 
 
 function Human({ countClicks, handleClick, actionItems }) {
@@ -236,6 +271,7 @@ export default function MyApp() {
     <div>
       <Shop targetObj = {{countClicks, handleClick}} data={date} items ={items} actionItems ={{actionItems, setActionItems}} />
       <Human countClicks = {countClicks} handleClick = {handleClick} items={items} actionItems={{actionItems, setActionItems}} />
+      <MiniCook  items={actionItems} />
     </div>
   );
 }

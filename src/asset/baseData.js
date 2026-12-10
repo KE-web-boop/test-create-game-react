@@ -1,4 +1,4 @@
-import {AutoClicker, Assistant} from "../Items.js";
+import {AutoClicker, Assistant, MiniCook} from "../Items.js";
 
 const size = {
   width: 56 * 5,
@@ -38,6 +38,16 @@ const initialItems = [
     isBuy: false,
     numbers,
     createInstance: (item, targetObj) =>  new Assistant(item, targetObj)
+  }, 
+  {
+    id: 3,
+    name: "Мини-печеньки",
+    price: 20,
+    power: 3,
+    level: 0,
+    isBuy: false,
+    numbers,
+    createInstance: (item, targetObj) =>  new MiniCook(item, targetObj)
   }
 ];
 
